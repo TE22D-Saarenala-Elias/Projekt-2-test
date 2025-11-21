@@ -1,3 +1,4 @@
+# ...existing code...
 import network
 import urequests
 import time
@@ -23,9 +24,10 @@ data = {
     "humidity": 58
 }
 
-# Skicka till din server (byt URL till din egen)
-url = "https://your-server.com/api/data"
+# Change this to your server address (replace 192.168.1.100 with your server IP or domain)
+url = "http://192.168.1.100:5000/api/data"
 response = urequests.post(url, json=data)
 
 print(response.text)
 response.close()
+# ...existing code...

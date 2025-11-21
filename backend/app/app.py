@@ -1,5 +1,8 @@
+# ...existing code...
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
+from .routes.pizza import router as pizza_router
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -17,9 +20,12 @@ def home():
     return "ESP32 MongoDB API is running 🚀"
 
 
-app.include_router()
+# Include the API router we added
+
+app.include_router(pizza_router)
 
 if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run(host="0.0.0.0", port=5000, app=app)
+    uvicorn.run(host="172.20.10.5", port=9000, app=app)
+# ...existing code...
